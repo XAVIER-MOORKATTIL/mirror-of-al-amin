@@ -1,0 +1,10 @@
+# The Heavy Tools (Let the cloud download these itself)
+node_modules/
+client/node_modules/
+
+# The Secrets (Never reveal the True Coordinates to the public)
+.env
+
+# OS Generated Files
+.DS_Store
+npm-debug.log*

@@ -41,15 +41,15 @@ app.get('/', (req, res) => {
 // --- 4. THE GATE (Database Connection) ---
 const connectDB = async () => {
     console.log("------------------------------------------");
-    console.log("Initiating Connection to the Cloud via the WARP Tunnel...");
+    console.log("Initiating Connection to the Cloud...");
     
     try {
-        // The Absolute Truth: Hardcoded to bypass hidden .env corruptions
-        const URI = "mongodb+srv://XavierGenius:Success2025@cluster0.fxcoggp.mongodb.net/mirrorDB?retryWrites=true&w=majority";
+        // The Shield is Restored: We now pull from the environment
+        const URI = process.env.MONGO_URI; 
         
         await mongoose.connect(URI, {
             serverSelectionTimeoutMS: 10000,
-            family: 4 // Enforcing strict IPv4 paths
+            family: 4 
         });
         console.log("SUCCESS: The Mirror of Al-Amin is Connected!");
         console.log("------------------------------------------");
@@ -57,7 +57,6 @@ const connectDB = async () => {
         console.log("FAILURE: The Connection Gate is Blocked.");
         console.log(`REASON: ${err.message}`);
         console.log("------------------------------------------");
-        // A Genius does not let a broken system run blindly. We exit the process.
         process.exit(1); 
     }
 };
